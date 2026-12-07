@@ -6494,7 +6494,9 @@ function doClue(){
 }
 function doGuess(){
   const t=String(S.ui.guess||"").trim();
-  S.ui.guess=""; sendAct({a:"guess",guess:t});
+  const el=$("guess"); if(el) el.value="";      // empty the box itself: the redraw reports the old box's value back, which put the number back after Enter
+  S.ui.guess=""; if(!t) return;
+  sendAct({a:"guess",guess:t});
 }
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target&&e.target.id==="botIn"){ e.preventDefault(); botAdd(); } if(e.key==="Enter"&&e.target&&e.target.id==="ppName"){ e.preventDefault(); ppAdd(); } });
 function onAppClick(e){
